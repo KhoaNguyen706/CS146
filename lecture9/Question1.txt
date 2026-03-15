@@ -1,0 +1,63 @@
+Question 1: Manual Trace (15 minutes)
+
+Manually trace the QUICKSORT algorithm on the array A = [9, 1, 8, 2, 7, 3, 6, 4, 5].
+Use the PARTITION scheme described in lecture (always picking the last element of the sub-array as the pivot).
+For each call to PARTITION, show:
+a) The sub-array being partitioned.
+b) The pivot chosen.
+c) The state of the entire array A after the PARTITION call has completed.
+d) The value returned by PARTITION.
+
+PARTITION #1 (on A[0..8])
+
+a) Sub-array: [9, 1, 8, 2, 7, 3, 6, 4, 5]
+b) Pivot: 5
+c) Entire array after PARTITION:
+[1, 2, 3, 4, 5, 8, 6, 9, 7]
+d) Returned index: 4 (pivot 5 is now at A[4])
+
+PARTITION #2 (left side A[0..3])
+
+a) Sub-array: [1, 2, 3, 4]
+b) Pivot: 4
+c) Entire array after PARTITION:
+[1, 2, 3, 4, 5, 8, 6, 9, 7]
+d) Returned index: 3
+
+PARTITION #3 (left side A[0..2])
+
+a) Sub-array: [1, 2, 3]
+b) Pivot: 3
+c) Entire array after PARTITION:
+[1, 2, 3, 4, 5, 8, 6, 9, 7]
+d) Returned index: 2
+
+PARTITION #4 (left side A[0..1])
+
+a) Sub-array: [1, 2]
+b) Pivot: 2
+c) Entire array after PARTITION:
+[1, 2, 3, 4, 5, 8, 6, 9, 7]
+d) Returned index: 1
+
+(Left side is now fully sorted.)
+
+PARTITION #5 (right side A[5..8])
+
+a) Sub-array: [8, 6, 9, 7]
+b) Pivot: 7
+c) Entire array after PARTITION:
+[1, 2, 3, 4, 5, 6, 7, 9, 8]
+d) Returned index: 6
+
+PARTITION #6 (right side A[7..8])
+
+a) Sub-array: [9, 8]
+b) Pivot: 8
+c) Entire array after PARTITION:
+[1, 2, 3, 4, 5, 6, 7, 8, 9]
+d) Returned index: 7
+
+Final sorted array
+
+[1, 2, 3, 4, 5, 6, 7, 8, 9]

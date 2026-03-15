@@ -1,0 +1,10 @@
+Problem 3: Worst-Case With Duplicates Analysis:
+For Insertion Sort, does the worst-case analysis change if the array contains many duplicates?
+Explain your reasoning.
+
+I think the array contain many duplicates does not affect the change of the worst-case analysis.
+There is the reason:
+    - the worst case is about the slowest possible of size input n.
+    -  each shifting operations require i works.
+    -  Duplicate can reduce some work but run time complexity of the worst case of this algorithm is still O(n^2).
+  because this is reversed order.

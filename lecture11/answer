@@ -1,0 +1,48 @@
+Complete the following problems:
+
+Problem 1: Conceptual Question (10 minutes)
+
+In our lecture, we discussed that when using the division method for hashing (h(k)=k(modm)), choosing a table size m that is a power of 2 (e.g., m=2p) is a bad idea. Explain in your own words why this is the case. Provide a small, concrete example to illustrate your point.
+
+Choosing m as a power of 2 is a bad idea because 𝑘 mod 2 𝑝 k mod2
+p depends only on the lowest
+
+p bits of k
+k. If many keys have the same low-order bits, they will all hash to the same location, causing many collisions.
+For example, if
+
+
+
+m  = 8
+1 mod 8 = 1
+8 mod 8 = 0
+16 mode 8 = 0
+32 mod 8 = 0
+9 mod 8 = 1
+
+So these different keys all hash to the same slot.
+Problem 2: Tracing a Hash Table (10 minutes)
+
+You are given an empty hash table of size m=11 that uses chaining for collision resolution. The hash function is h(k)=k(mod11).
+
+Show the final state of the hash table after inserting the following sequence of keys: 23, 8, 42, 16, 31, 11, 4, 25.
+h(23) = 23 mod 11 = 1
+h(8) = 8 mod 11 = 8
+h(42) = 42 mod 11 = 9
+h(16) = 16 mod 11 = 5
+h(31) = 31 mod 11 = 9
+h(11) = 11 mod 11 = 0
+h(4) = 4 mod 11 = 4
+h(25) = 25 mod 11 = 3
+You should clearly show the array of 11 slots and the linked lists for any slots that are not empty. Elements should be inserted at the head of the linked lists.
+[0]  [11]
+[1]  [23]
+[2]  []
+[3]  [25]
+[4]  [4]
+[5]  [16]
+[6]  []
+[7]  []
+[8]  [8]
+[9]  [31] -> [42]
+[10] []

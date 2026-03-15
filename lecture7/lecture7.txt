@@ -1,0 +1,48 @@
+For each of the following recurrences, give the asymptotic solution in Θ-notation if the master method applies. Justify your answers by stating which case of the master theorem you used and showing that the conditions for that case are met. If the master method does not apply, state why.
+
+Problem 1: Solve the recurrence: T(n)=8T(n/2)+n2
+
+a = 8
+b = 2
+f(n) = n ^2
+n^log_b a = n^3
+f(n) is polynomial smaller than n^log_b a
+so O(n^3)
+
+Problem 2: Solve the recurrence: T(n)=7T(n/2)+n3
+
+a= 7
+b=2
+f(n) = n ^ 3
+n ^ log 2 7 is
+f(n) is polynomial greater than n^log 2 7
+=> case 3
+show  7(n /2)^3 <= cn^3
+=>    7 n^3 / 8 <= cn^3
+=> c >= 7/8
+So the f(n) is truly dominates.
+=> O(n^3)
+Problem 3: Solve the recurrence: T(n)=27T(n/3)+Θ(n3)
+
+a = 27
+b = 3
+
+f(n) = n ^ 3
+
+n^ log3 27 = n^ 3
+=> f(n) = n ^ 3 => case 2
+=> O(n^3logn)
+
+Problem 4: Solve the recurrence: T(n)=T(n/2)+logn
+
+logn is bigger than 1, but it is not Ω(n0+ε) for any
+ε>0. So Case 3 does not apply.
+
+T(n) = log(n) + log(n/2) + log(n/4) + ... + log(1)
+L = log2(n)
+L is number of level
+ L sigma i = 0 k = L(L+1) / 2 = L ^ 2 +L
+=> L^2 drop constant
+ => O( (logn) ^2)
+
+

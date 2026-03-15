@@ -1,0 +1,7 @@
+-Imagine we have an array-based list with 1 millions elements indexed from 0 to 999...., if We want to access index 250000.
+ we can get the value immediately without scanning the whole array. However, if the array is full,
+and we need to insert a value at index 100000, that insertion can be slow because many elements may need to be shifted.
+
+-A Linked list can be the better choice when we need to insert/delete the new nodes frequently
+ (especially, near the head of linked list).However,once we need to access node at the middle of the list,
+ we usually must traverse form the head step by step until we reach it.

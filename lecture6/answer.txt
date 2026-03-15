@@ -1,0 +1,39 @@
+Problem 1 (Recursion Tree Method): Draw the first 3 levels of the recursion tree for the recurrence
+T(n)=4T(n/3)+cn.
+How many subproblems does the recurrence relation divide a bigger problem into? 4
+What is the size of each subproblem? n/3
+What is the cost to combine each subproblem? cn
+Calculate the cost at the root. cn
+Calculate the cost at the next two levels (Level 1 and Level 2).
+
+Level1:
+4 nodes and each node has size n/3
+cost per node  = c(n/3)
+
+total level 1 cost: 4 * c(n/3) = 4/3 cn
+
+level 2:
+4 nodes and 1 node has created 4 new nodes -> 4 + 4 + 4 + 4 = 16 = 4^2
+each node has size n/3^2 = n/9
+total level 2 cost: 16 * c(n/9) = 16/9cn
+Problem 2 (Challenge - this is QUITE hard. Don't worry if you don't get the answer here; instead, ensure you got Problem 1 right and understand what you did):
+For the problem above, calculate the cost at Level i.
+At level i, there are 4^i nodes, size of each nodes is n/3^i each doing work c(n/3^i)
+
+the total cost = 4^i c(n/3^i) = (4/3)^i cn
+
+2) Number of levels
+
+Stop when subproblem size becomes 1:
+     n/3^i = 1 => n = 3 ^ i => i = log_3(n)
+     => height: log_3(n)
+     => levels: log_3(n) + 1
+
+Total cost:
+      cn + 4/3cn + 16/9 cn + ... (4/3)^icn = cn/(1-4/3)
+      cn(4/3) ^ log_3n = cn * n* log_3(4/3)
+
+      leaf cost:
+          4^log_3n = n ^ log_3 4
+
+      T(n) = O(n ^ log_3(4))

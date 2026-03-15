@@ -1,0 +1,22 @@
+Proof:
+    Initialization:
+        This is a base case when i = 0 and sum = 0.
+        This is true for sum of empty number
+        Therefore, the variant holds initially.
+
+    Maintenance:
+        The next index is always true : i < A.length
+        This is called Inductive Step
+        Assume sum = sigma k=0 ^ i-1 A[k]
+        the loop body executes:
+            sum = sum + A[i]
+            i = i + 1
+
+        The new i is the old i + 1 so it is still lower than the length of array.
+        Therefore, the variant is preserved
+
+    Termination:
+        The loop variant is stopped when i == A.length or i > A.length.
+        This extract return the sum because it loop through from first index to last index
+        sum = A[0] + A[1] + A[2] + .. + A[n-1]
+        sum = Sigma k=0 n-1 A[k]

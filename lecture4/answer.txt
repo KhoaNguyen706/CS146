@@ -1,0 +1,79 @@
+Problem 1 (10 minutes)
+
+For the function f(n)=2n3+5n2+100, determine its simplest Big-O, Omega, and Theta notations. Briefly explain your reasoning for each.
+
+Big-0 :
+    f(n) = O(n^3)
+    reason for that:
+        for n >= 1, 5n^2 <= 5n^3 and 100 <= 100n^3
+            f(n) = 2n3 + 5n2 + 100 <= 2n^3 + 5n^3 + 100n^3 = 107n^3
+            => f(n) <= 107n^3, n>=1
+
+Big- Omega:
+        fn = Omega(n^3)
+        reason: for n>=0, 2n^3 <= 2n^3+ 5n^2 + 100
+        f(n) >= 2n^3 for n>=0
+
+Big - Theta:
+f(n)=Θ(n^3)
+
+Reason: since
+f(n) is both
+O(n^3)
+
+O(n3) and Omega(n^3), it’s tightly bounded by n^3 up to constant factors.
+
+
+O(n^3)
+Omega(n^3)
+Theta(n^3)
+
+Problem 2 (10 minutes)
+
+Analyze the following Java code snippet. What is its running time in Big-O notation as a function of n? Explain your answer by counting the number of times the innermost statement sum = sum + i; is executed.
+
+public void mystery(int n) {
+    int sum =0;
+    for (int i=0; i<n; i++) { n-1
+      for (int j=0; j<i; j++) { n-1
+        sum =sum+i; 1
+      }
+    }
+}
+Counting executions:
+    the outer loop runs with i = 0,1,2,3,... n-1
+    the inner loop runs j = 0, j < i -> i times
+
+    So total executions is:
+        sigma n-1,i =0  i = 0 + 1 +2 +3 + .. + n-1
+        = n(n-1)/2
+
+    Big-O : n(n-1) / 2 = n^2 - n / 2 in O(n^2)
+
+    So the running time is:
+        Big - O : O(n^2)
+
+
+
+Problem 3 (10 minutes)
+
+An algorithm takes 1000n operations to run, while another takes 5n2 operations.
+For what values of n is the 1000n algorithm faster?
+For what values of n is the 5n2 algorithm faster?
+Explain why this illustrates the importance of asymptotic notation for large inputs.
+
+1000n algorithm run faster when:
+    5n^2 > 1000n >
+    n^2 > 200n > n^2 -200n > 0
+            n>200
+    So 1000𝑛 is faster when n>200.
+5n^2 algorithm run faster when:
+    1000n > 5n^2 > 200n - n^2 >0
+         n(200 - n) >0 => n < 200
+    So 5n^2 is faster when 0<n<200.
+Why this shows asymptotic notation matters:
+    For small/moderate values of 𝑛, constants can play a dominant role:
+    although 𝑛² is "worse" asymptotically, the small constant 5 makes it faster for 𝑛 < 200.
+
+    For large values of 𝑛, the growth rate is the dominant factor: 5𝑛² will eventually grow much faster than 1000𝑛,
+    so beyond 𝑛=200, the linear algorithm will be more efficient, and this gap will widen increasingly.

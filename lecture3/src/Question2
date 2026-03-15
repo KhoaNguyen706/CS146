@@ -1,0 +1,30 @@
+Array is A = [8, 5, 2, 6, 9].
+
+Iteration j = 1
+Key: A[1] = 5
+Sorted subarray before: A[0..0] = [8]
+Shifts: 8 -> A[1]
+Array after insertion: [5, 8, 2, 6, 9]
+Sorted subarray after: A[0..1] = [5, 8]
+
+Iteration j =2
+Key: A[2] = 2
+Sorted subarray before: A[0..1] = [5,8]
+Shifts: 8 -> A[2] , shift 5-> A[1]
+A[0] = 2
+Array after insertion: [2, 5, 8, 6, 9]
+Sorted subarray after: A[0..2] = [2,5,8]
+
+Iteration j =3
+Key: A[3] = 6
+Sorted subarray before: A[0..2] = [2,5,8]
+Shifts: shift 8-> A[3] and A[2]= 6
+Array after insertion: [2, 5, 6, 8, 9]
+Sorted subarray after: A[0..3] = [2,5,6,8]
+
+Iteration j =4
+Key: A[4] = 9
+Sorted subarray before: A[0..3] = [2,5,6,8]
+Shifts: nothing because A[3] not > A[4]
+Array after insertion: [2, 5, 8, 6, 9]
+Sorted subarray after: A[0..4] = [2,5,6,8,9]
